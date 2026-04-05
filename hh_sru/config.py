@@ -5,6 +5,22 @@ import selenium.webdriver.support.ui
 import os
 
 
+vacancy_respond_text: str = '''
+hi, my name is valera, 54 years old, jmih airlines, llc megalul, veteran of vietnam
+
+my contacts:
+telegram - @GladiatorValakas
+email - gladikotv@gmail.com
+'''
+
+vacancy_respond_text: str = '''
+привет, понравилась вакансия
+
+связь со мной:
+тг - @knockgm
+почта - knockgm@murena.io
+'''
+
 engine_to_use: Literal['chromium'] | Literal['firefox'] = 'chromium'
 # see readme.md for explanation why defaults to chromium
 

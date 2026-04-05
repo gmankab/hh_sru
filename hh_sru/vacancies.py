@@ -1,8 +1,8 @@
-import selenium.webdriver.support.expected_conditions
+from selenium.webdriver.common.by import By
 import hh_sru.config
 import hh_sru.vacancy
+import hh_sru.respond
 import rich
-from selenium.webdriver.common.by import By
 
 
 def load_next_page() -> None:
@@ -21,7 +21,7 @@ def pages() -> None:
 def vacancies() -> None:
     locator_vacancies = (
         By.CSS_SELECTOR,
-        "div[data-qa='vacancy-serp__vacancy']",
+        "[data-qa='vacancy-serp__vacancy']",
     )
     vacancies = hh_sru.config.driver.find_elements(*locator_vacancies)
     for index_on_page, element in enumerate(vacancies):
@@ -31,18 +31,6 @@ def vacancies() -> None:
         )
         vacancy.write()
         vacancy.log()
-
-        exit()
-
-
-def parse_vacancy(vacancy: hh_sru.vacancy.Vacancy) -> None:
-    rich.print('󰖟 loading page', vacancy.url)
-    hh_sru.config.driver.get(vacancy.url)
-    button = hh_sru.config.driver_wait.until(
-        selenium.webdriver.support.expected_conditions
-        .presence_of_all_elements_located((
-            By.CSS_SELECTOR,
-            'span.magritte-button__label___zplmt_7-0-4',
-        ))
-    )
-    button.click()
+        if vacancy.skip:
+            continue
+        hh_sru.respond.click_respond(vacancy)
